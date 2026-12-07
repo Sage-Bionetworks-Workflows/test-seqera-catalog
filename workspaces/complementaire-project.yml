@@ -1,0 +1,9 @@
+organization: Sage-Bionetworks
+name: complementaire-project
+id: 180999660613310
+web_url: https://tower.sagebionetworks.org
+api_endpoint: https://tower.sagebionetworks.org/api
+bucket: complementaire-project-tower-bucket
+# The workspace's primary compute environment.
+compute_env: manual-shared-ce-prod-project-spot-v13
+credential: complementaire-project

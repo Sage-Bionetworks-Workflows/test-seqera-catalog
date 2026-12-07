@@ -1,0 +1,26 @@
+repository: https://github.com/nf-core/rnaseq
+revisions:
+  "3.26.0":
+    # rnaseq 3.26.0 needs >= 25.04.3.
+    nxf_ver: 25.10.4
+    samplesheet_schema: assets/schema_input.json
+    presets:
+      # GRCh38 on Sage's igenomes mirror, the genome and annotation NTAP's rnaseq runs use.
+      GRCh38-sage-igenomes:
+        fasta: s3://sage-igenomes/igenomes/Homo_sapiens/NCBI/GRCh38/Sequence/WholeGenomeFasta/genome.fa
+        gtf: s3://sage-igenomes/igenomes/Homo_sapiens/NCBI/GRCh38/Annotation/Genes/genes.gtf
+        gene_bed: s3://sage-igenomes/igenomes/Homo_sapiens/NCBI/GRCh38/Annotation/Genes/genes.bed
+        # No star_index: the mirror's STARIndex was built by STAR 2.7.4a, and the STAR 2.7.11b in
+        # rnaseq 3.26.0 refuses it (exit 105, "Genome version: 20201 is INCOMPATIBLE"). The pipeline
+        # builds the index from the fasta and GTF above, and save_reference publishes it under
+        # <outdir>/genome/ for reuse.
+        save_reference: true
+        # No biotype QC: the NCBI GTF has neither GENCODE's gene_type nor Ensembl's gene_biotype, so
+        # featureCounts has nothing to group by (exit 255, "failed to find the gene identifier
+        # attribute"), and rnaseq 3.26.0 does not skip the step on its own. gencode stays at its
+        # default, false: it is for GENCODE annotations, and gencode: true with this GTF fails.
+        skip_biotype_qc: true
+    metrics:
+      # The folder is named for the run's aligner, which is the project's param (star_salmon).
+      - reader: multiqc
+        path: multiqc/*/multiqc_report_data/multiqc_data.json

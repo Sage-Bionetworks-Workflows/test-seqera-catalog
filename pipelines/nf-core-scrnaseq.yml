@@ -1,0 +1,31 @@
+repository: https://github.com/nf-core/scrnaseq
+revisions:
+  "4.2.0":
+    # scrnaseq 4.2.0 needs >= 25.10.4, newer than the compute environments' default, 25.10.2.
+    nxf_ver: 25.10.4
+    samplesheet_schema: assets/schema_input.json
+    metrics:
+      # The FASTQC module hands FastQC each FASTQ as <sample>_<n>.gz, so MultiQC names FastQC's rows
+      # that way; fastqc_renamed names them for the FASTQ instead.
+      - reader: multiqc
+        path: multiqc/multiqc_data/multiqc_data.json
+        fastqc_renamed: true
+  # dev, not a release: 4.2.0 fails binding a pre-built Cell Ranger ARC index to CELLRANGERARC_COUNT
+  # (nf-core/scrnaseq#576). Move to the first release that includes the fix.
+  "55bb03934113e36e930d10f8e589cf50520c0ca7":
+    # This commit needs >= 26.04.9.
+    nxf_ver: 26.04.9
+    env:
+      # 26.04's default strict config parser rejects the nextflow.config Seqera Platform writes for
+      # the head job (`timeline.file = "$NXF_TML_FILE"`), so the run uses the v1 parser.
+      NXF_SYNTAX_PARSER: v1
+    samplesheet_schema: assets/schema_input.json
+    metrics:
+      - reader: multiqc
+        path: multiqc/multiqc_data/multiqc_data.json
+        fastqc_renamed: true
+      # Each sample's Cell Ranger ARC summary, which MultiQC leaves out of its general statistics.
+      - reader: wide_csv
+        path: cellrangerarc/count/*/outs/summary.csv
+        source: Cell Ranger ARC summary
+        sample_column: Sample ID

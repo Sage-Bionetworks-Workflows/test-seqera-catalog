@@ -1,0 +1,11 @@
+repository: https://github.com/nf-core/atacseq
+# Replicates of one sample are named <sample>_REP<replicate> in the pipeline's outputs and MultiQC.
+sample_name: "{sample}_REP{replicate}"
+revisions:
+  "2.1.2":
+    samplesheet_schema: assets/schema_input.json
+    metrics:
+      # The folder is named for the run's peak type, narrow_peak or broad_peak, which follows the
+      # project's narrow_peak param.
+      - reader: multiqc
+        path: multiqc/*/multiqc_data/multiqc_data.json

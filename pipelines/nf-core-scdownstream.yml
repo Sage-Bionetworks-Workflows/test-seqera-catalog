@@ -1,0 +1,16 @@
+repository: https://github.com/nf-core/scdownstream
+revisions:
+  # dev, 2026-11-22: scdownstream has no tagged release.
+  #
+  # scdownstream's own MAD-based QC is on by default at this commit (log1p_total_counts_nmads 5,
+  # log1p_n_genes_by_counts_nmads 5, pct_counts_in_top_20_genes_nmads 5, pct_counts_mt_nmads 3), and
+  # drops cells outside median +/- n x MAD before anything downstream. Setting those four samplesheet
+  # columns to 0 disables it.
+  "31e5ae85c64ff2d79479ad2dc4b84567b08c76e8":
+    # This commit needs >= 26.04.6.
+    nxf_ver: 26.04.9
+    env:
+      # 26.04's default strict config parser rejects the nextflow.config Seqera Platform writes for
+      # the head job (`timeline.file = "$NXF_TML_FILE"`), so the run uses the v1 parser.
+      NXF_SYNTAX_PARSER: v1
+    samplesheet_schema: assets/schema_input.json

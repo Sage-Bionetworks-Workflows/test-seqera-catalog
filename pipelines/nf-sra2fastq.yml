@@ -1,0 +1,12 @@
+# Sage's converter from SRA runs to FASTQ: one FASTQ per read per run, and a manifest of them.
+repository: https://github.com/Sage-Bionetworks-Workflows/nf-sra2fastq
+revisions:
+  v0.2.0:
+    # v0.2.0 needs >= 25.10.4, newer than the compute environments' default, 25.10.2.
+    nxf_ver: 25.10.4
+    samplesheet_schema: assets/schema_input.json
+    metrics:
+      # The read length and size of each FASTQ, by SRA run.
+      - reader: sra2fastq_manifest
+        path: manifest/fastq.csv
+        source: nf-sra2fastq manifest

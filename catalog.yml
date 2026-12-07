@@ -1,0 +1,2 @@
+# The oldest sage-seqera-harness that reads this catalog. An older harness refuses to load it.
+harness: 0.1.0
